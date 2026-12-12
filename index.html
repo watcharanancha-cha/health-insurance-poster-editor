@@ -19,7 +19,8 @@ label{display:block;font-size:12px;font-weight:700;margin:10px 0 5px;color:#3341
 input,textarea{width:100%;padding:9px 10px;border:1px solid #ccd6dd;border-radius:8px;font:inherit;font-size:13px;background:#fff}
 input[type=file]{font-size:11px;padding:7px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.rowedit{display:grid;grid-template-columns:1fr 110px;gap:8px;margin:7px 0}
+.rowedit{display:grid;grid-template-columns:1fr 110px auto;gap:8px;margin:7px 0;align-items:center}
+.rowedit button{padding:6px 10px;font-size:12px;background:#fee2e2;color:#991b1b;border-radius:6px}
 button{border:0;border-radius:9px;padding:11px 14px;font-weight:700;cursor:pointer;font-size:13px;font-family:inherit}
 .primary{background:var(--blue);color:white}
 .secondary{background:#e8f3f9;color:#076b9e}
@@ -29,37 +30,38 @@ button{border:0;border-radius:9px;padding:11px 14px;font-weight:700;cursor:point
 .note{font-size:11px;color:#667784;line-height:1.55;margin-top:12px}
 .stage{min-width:0}
 .stagehead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;color:#52616d;font-size:12px}
-.poster-wrap{width:min(100%,900px);margin:0 auto;background:white;box-shadow:0 10px 35px #1b35401c;border-radius:4px}
+.poster-wrap{width:min(100%,820px);margin:0 auto;background:white;box-shadow:0 10px 35px #1b35401c;border-radius:4px}
 .poster{width:100%;aspect-ratio:1/1;position:relative;overflow:hidden;background:linear-gradient(135deg,#f5f8f7 0%,#eaf0ef 55%,#f8faf9 100%);color:#111}
-.medical-decor{position:absolute;right:2%;top:2%;width:34%;height:30%;opacity:.22;pointer-events:none}
-.head{position:absolute;left:5.8%;top:7.4%;width:65%;z-index:2}
-.headline{font-size:clamp(18px,3.15vw,39px);font-weight:800;line-height:1.25;letter-spacing:-.6px}
-.company{font-size:clamp(22px,4.2vw,51px);font-weight:800;color:var(--blue);line-height:1.18;white-space:nowrap}
+.medical-decor{position:absolute;right:1%;top:1%;width:28%;height:26%;opacity:.18;pointer-events:none}
+.head{position:absolute;left:5.5%;top:6.5%;width:62%;z-index:2}
+.headline{font-size:clamp(20px,3.2vw,42px);font-weight:800;line-height:1.22;letter-spacing:-.4px}
+.company{font-size:clamp(24px,4.4vw,54px);font-weight:800;color:var(--blue);line-height:1.15;white-space:nowrap;margin-top:2px}
 .company span{color:var(--red)}
-.photo-area{position:absolute;right:5.5%;top:10%;width:25%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;z-index:1}
-.photo-circle{width:100%;height:100%;border-radius:50%;border:7px solid white;outline:2px solid #cbdce4;background:linear-gradient(145deg,#d8eaf2,#f7fbfc);box-shadow:0 5px 18px #233e4a30;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;color:#4285a7;font-size:clamp(9px,1.2vw,14px);font-weight:700}
+.photo-area{position:absolute;right:5%;top:8.5%;width:22%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;z-index:1}
+.photo-circle{width:100%;height:100%;border-radius:50%;border:8px solid white;outline:2px solid #c5d7e0;background:linear-gradient(145deg,#d8eaf2,#f7fbfc);box-shadow:0 6px 20px #233e4a35;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;color:#4285a7;font-size:clamp(8px,1.1vw,13px);font-weight:700}
 .photo-circle img{width:100%;height:100%;object-fit:cover;display:none}
-.plan{position:absolute;left:5.8%;top:20.8%;width:56.5%;z-index:2}
-.plan-title{display:inline-block;background:var(--blue);color:white;padding:8px 24px;font-size:clamp(16px,2.7vw,30px);font-weight:800;min-width:48%}
-.coverage{background:#ffffffed}
-.cover-row{display:flex;align-items:center;justify-content:space-between;padding:11px 20px;border-bottom:3px solid #eef2f0;color:#1689c5;font-size:clamp(11px,1.9vw,21px);font-weight:700;min-height:6.5%}
-.cover-row span:last-child{white-space:nowrap;margin-left:10px}
-.premium{position:absolute;left:5.8%;right:5.8%;bottom:16.5%;z-index:2}
-.premium-title{display:inline-block;background:var(--blue);color:white;padding:8px 12px;font-size:clamp(14px,2.3vw,25px);font-weight:800}
-.people{display:flex;align-items:end;gap:8%;padding:8px 3% 0}
-.person{width:15%;height:auto;display:flex;flex-direction:column;align-items:center;justify-content:end}
-.person svg{width:70%;height:auto;max-height:145px}
-.price{font-size:clamp(17px,3vw,34px);font-weight:800;white-space:nowrap;margin-bottom:5px}
-.person-block{display:flex;align-items:end;gap:2%;flex:1}
-.legal{position:absolute;left:2.8%;right:2.8%;bottom:11.5%;font-size:clamp(7px,.95vw,11px);line-height:1.25;color:#788187}
-.footer{position:absolute;left:0;right:0;bottom:0;height:11%;background:var(--blue);color:white;display:flex;align-items:center;padding:0 6%;gap:3%;z-index:3}
-.slogan{font-size:clamp(16px,2.8vw,31px);font-weight:800;white-space:nowrap}
-.contact{font-size:clamp(10px,1.8vw,20px);font-weight:700;white-space:nowrap}
-.contact small{display:block;font-size:.65em;font-weight:500}
-.qr{position:absolute;right:4.2%;bottom:2%;width:14%;aspect-ratio:1;background:white;padding:4px;z-index:4;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 6px #0002}
+.plan{position:absolute;left:5.5%;top:19.5%;width:58%;z-index:2}
+.plan-title{display:inline-block;background:var(--blue);color:white;padding:7px 22px;font-size:clamp(15px,2.6vw,28px);font-weight:800;min-width:45%;border-radius:0 4px 0 0}
+.coverage{background:#ffffffee;border-radius:0 0 4px 4px}
+.cover-row{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;border-bottom:2.5px solid #eef2f0;color:#1689c5;font-size:clamp(11px,1.85vw,20px);font-weight:700;min-height:5.8%}
+.cover-row span:last-child{white-space:nowrap;margin-left:12px;font-weight:800}
+.premium{position:absolute;left:5.5%;right:5.5%;bottom:18%;z-index:2}
+.premium-title{display:inline-block;background:var(--blue);color:white;padding:7px 14px;font-size:clamp(13px,2.2vw,24px);font-weight:800;border-radius:4px 4px 0 0}
+.people{display:flex;align-items:end;gap:6%;padding:10px 4% 4px;background:#ffffffee;border-radius:0 0 6px 6px}
+.person{width:16%;height:auto;display:flex;flex-direction:column;align-items:center;justify-content:end}
+.person svg{width:68%;height:auto;max-height:130px}
+.price{font-size:clamp(16px,2.8vw,32px);font-weight:800;white-space:nowrap;margin-bottom:4px;color:#111}
+.person-block{display:flex;align-items:end;gap:3%;flex:1;justify-content:center}
+.legal{position:absolute;left:3%;right:3%;bottom:12.2%;font-size:clamp(6.5px,.9vw,10.5px);line-height:1.3;color:#6b7a82;text-align:center}
+.footer{position:absolute;left:0;right:0;bottom:0;height:11.5%;background:var(--blue);color:white;display:flex;align-items:center;padding:0 5.5%;gap:2.5%;z-index:3}
+.slogan{font-size:clamp(15px,2.7vw,30px);font-weight:800;white-space:nowrap}
+.contact{font-size:clamp(9.5px,1.7vw,19px);font-weight:700;white-space:nowrap}
+.contact small{display:block;font-size:.62em;font-weight:500;opacity:.9}
+.qr{position:absolute;right:3.8%;bottom:1.8%;width:13%;aspect-ratio:1;background:white;padding:5px;z-index:4;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px #0003;border-radius:4px}
 .qr img{width:100%;height:100%;object-fit:contain;display:none}
-.qr .placeholder{font-size:clamp(7px,.9vw,10px);color:#333;text-align:center}
+.qr .placeholder{font-size:clamp(6.5px,.85vw,9.5px);color:#333;text-align:center;line-height:1.2}
 #status{font-size:12px;color:#076b9e;margin-top:8px;min-height:18px}
+.add-row{margin-top:8px;padding:8px 12px;background:#f0f9ff;color:#0369a1;font-size:12px;width:100%}
 @media(max-width:900px){.app{grid-template-columns:1fr;padding:12px}.panel{position:relative;top:auto;max-height:none}.poster-wrap{width:100%}}
 @media print{body{background:white}.app{display:block;padding:0}.panel,.stagehead{display:none!important}.poster-wrap{width:190mm;box-shadow:none;margin:0 auto}.poster{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
@@ -76,6 +78,7 @@ button{border:0;border-radius:9px;padding:11px 14px;font-weight:700;cursor:point
 <label>ชื่อแผน / วงเงิน</label><input id="plan" value="แผน XXX บาท">
 <h2>รายละเอียดความคุ้มครอง</h2>
 <div id="coverageInputs"></div>
+<button class="add-row" id="addRowBtn" type="button">+ เพิ่มรายการความคุ้มครอง</button>
 <h2>เบี้ยประกันตัวอย่าง</h2>
 <label>ข้อความกำกับ</label><input id="age" value="ตัวอย่างเบี้ยประกันภัยรายปี (อายุ 30 ปี)">
 <div class="grid2">
@@ -97,10 +100,10 @@ button{border:0;border-radius:9px;padding:11px 14px;font-weight:700;cursor:point
 <button class="dark" id="resetBtn">คืนค่าเริ่มต้น</button>
 </div>
 <div id="status"></div>
-<p class="note">คำแนะนำ: ใช้รูปถ่ายหน้าตรงที่เห็นใบหน้าชัด และอัปโหลด QR Code ที่ตรวจสอบแล้วว่าใช้งานได้จริง การบันทึก PDF จะเปิดหน้าต่างพิมพ์ของเบราว์เซอร์ ให้เลือก “Save as PDF”</p>
+<p class="note">คำแนะนำ: ใช้รูปถ่ายหน้าตรงที่เห็นใบหน้าชัด ระบบจะตัดเป็นวงกลมอัตโนมัติ การบันทึก PDF จะเปิดหน้าต่างพิมพ์ของเบราว์เซอร์ ให้เลือก “Save as PDF”</p>
 </aside>
 <main class="stage">
-<div class="stagehead"><span>ตัวอย่างโปสเตอร์ • สัดส่วน 1:1 ตามภาพต้นฉบับ</span><span>Preview</span></div>
+<div class="stagehead"><span>ตัวอย่างโปสเตอร์ • สัดส่วน 1:1</span><span>Preview</span></div>
 <div class="poster-wrap">
 <div class="poster" id="poster">
 <svg class="medical-decor" viewBox="0 0 300 260" aria-hidden="true"><g fill="#fff" stroke="#8ba8b4" stroke-width="5"><rect x="110" y="10" width="55" height="145" rx="26" transform="rotate(32 137 82)"/><rect x="20" y="120" width="210" height="80" rx="35" transform="rotate(-12 125 160)"/></g><path d="M40 160h170" stroke="#a6bdc5" stroke-width="3"/></svg>
@@ -133,11 +136,48 @@ age:"ตัวอย่างเบี้ยประกันภัยราย
 };
 const $=id=>document.getElementById(id);
 const status=$("status");
-function setStatus(msg){status.textContent=msg;setTimeout(()=>status.textContent="",2500)}
+function setStatus(msg){status.textContent=msg;setTimeout(()=>status.textContent="",2800)}
+
+function cropToCircle(file, size=512){
+ return new Promise((resolve,reject)=>{
+  const img=new Image();
+  const url=URL.createObjectURL(file);
+  img.onload=()=>{
+   const canvas=document.createElement("canvas");
+   canvas.width=size; canvas.height=size;
+   const ctx=canvas.getContext("2d");
+   const scale=Math.max(size/img.width, size/img.height);
+   const w=img.width*scale, h=img.height*scale;
+   const x=(size-w)/2, y=(size-h)/2;
+   ctx.beginPath();
+   ctx.arc(size/2,size/2,size/2,0,Math.PI*2);
+   ctx.closePath();
+   ctx.clip();
+   ctx.drawImage(img,x,y,w,h);
+   URL.revokeObjectURL(url);
+   resolve(canvas.toDataURL("image/png"));
+  };
+  img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("โหลดรูปไม่สำเร็จ"))};
+  img.src=url;
+ });
+}
+
 function buildRows(rows){
  const host=$("coverageInputs");host.innerHTML="";
- rows.forEach((r,i)=>{const d=document.createElement("div");d.className="rowedit";d.innerHTML=`<input aria-label="ชื่อความคุ้มครอง ${i+1}" value="${r[0].replace(/"/g,'"')}" data-row="${i}" data-col="0"><input aria-label="วงเงิน ${i+1}" value="${r[1]}" data-row="${i}" data-col="1">`;host.appendChild(d)});
+ rows.forEach((r,i)=>{
+  const d=document.createElement("div");d.className="rowedit";
+  d.innerHTML=`<input aria-label="ชื่อความคุ้มครอง ${i+1}" value="${(r[0]||"").replace(/"/g,'"')}" data-col="0">
+  <input aria-label="วงเงิน ${i+1}" value="${r[1]||""}" data-col="1">
+  <button type="button" class="del-row" title="ลบ">×</button>`;
+  host.appendChild(d);
+ });
  host.querySelectorAll("input").forEach(el=>el.addEventListener("input",()=>{render();save()}));
+ host.querySelectorAll(".del-row").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+   if(host.children.length<=1) return setStatus("ต้องมีอย่างน้อย 1 รายการ");
+   btn.parentElement.remove(); render(); save();
+  });
+ });
 }
 function val(id){return $(id).value}
 function render(){
@@ -159,19 +199,53 @@ function load(){
   if(!raw)return false;
   const data=JSON.parse(raw);
   Object.entries(data).forEach(([k,v])=>{if(k!=="rows" && $(k)) $(k).value=v});
-  if(data.rows) buildRows(data.rows);
+  if(data.rows && data.rows.length) buildRows(data.rows);
   render();
   return true;
  }catch(e){return false}
 }
 ["headline","company","highlight","plan","age","male","female","phone","line","slogan","footerNote","legalText"].forEach(id=>$(id).addEventListener("input",()=>{render();save()}));
-function upload(fileInput,imgId,hintId){$(fileInput).addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{$(imgId).src=reader.result;$(imgId).style.display="block";$(hintId).style.display="none";setStatus("อัปโหลดรูปสำเร็จ")};reader.readAsDataURL(f)})}
-upload("photoUpload","photoPreview","photoHint");upload("qrUpload","qrPreview","qrHint");
+
+$("addRowBtn").addEventListener("click",()=>{
+ const host=$("coverageInputs");
+ const d=document.createElement("div");d.className="rowedit";
+ d.innerHTML=`<input value="รายการใหม่" data-col="0"><input value="XXX" data-col="1"><button type="button" class="del-row" title="ลบ">×</button>`;
+ host.appendChild(d);
+ d.querySelectorAll("input").forEach(el=>el.addEventListener("input",()=>{render();save()}));
+ d.querySelector(".del-row").addEventListener("click",()=>{if(host.children.length>1){d.remove();render();save()}else setStatus("ต้องมีอย่างน้อย 1 รายการ")});
+ render(); save();
+});
+
+$("photoUpload").addEventListener("change",async e=>{
+ const f=e.target.files[0]; if(!f) return;
+ setStatus("กำลังตัดรูปเป็นวงกลม...");
+ try{
+  const dataUrl=await cropToCircle(f,512);
+  const img=$("photoPreview");
+  img.src=dataUrl;
+  img.style.display="block";
+  $("photoHint").style.display="none";
+  setStatus("อัปโหลดและตัดรูปสำเร็จ");
+ }catch(err){setStatus("อัปโหลดรูปไม่สำเร็จ")}
+});
+
+$("qrUpload").addEventListener("change",e=>{
+ const f=e.target.files[0]; if(!f) return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  $("qrPreview").src=reader.result;
+  $("qrPreview").style.display="block";
+  $("qrHint").style.display="none";
+  setStatus("อัปโหลด QR สำเร็จ");
+ };
+ reader.readAsDataURL(f);
+});
+
 $("pngBtn").addEventListener("click",async()=>{
  if(!window.html2canvas){setStatus("กำลังโหลดเครื่องมือส่งออก กรุณาลองอีกครั้ง");return}
- setStatus("กำลังสร้างภาพ...");
+ setStatus("กำลังสร้างภาพ PNG...");
  try{
-  const c=await html2canvas($("poster"),{scale:2,backgroundColor:"#ffffff",useCORS:true,allowTaint:true});
+  const c=await html2canvas($("poster"),{scale:2,backgroundColor:"#ffffff",useCORS:true,allowTaint:true,logging:false});
   const a=document.createElement("a");a.download="health-insurance-poster.png";a.href=c.toDataURL("image/png");a.click();
   setStatus("ดาวน์โหลด PNG สำเร็จ");
  }catch(e){setStatus("ส่งออก PNG ไม่สำเร็จ กรุณาลองอีกครั้ง หรือใช้พิมพ์/PDF")}
