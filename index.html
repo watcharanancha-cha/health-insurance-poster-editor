@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ตัวแก้ไขโปสเตอร์ประกันสุขภาพ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0787c8;--blue2:#087fba;--red:#f02c32;--ink:#111;--pale:#f4f8f8}
+*{box-sizing:border-box}
+body{margin:0;background:#eef2f5;color:#17212b;font-family:"Noto Sans Thai",Tahoma,Arial,sans-serif}
+.app{max-width:1440px;margin:0 auto;padding:22px;display:grid;grid-template-columns:360px minmax(0,1fr);gap:22px}
+.panel{background:#fff;border:1px solid #dce3e8;border-radius:14px;padding:18px;height:max-content;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}
+h1{font-size:21px;margin:0 0 6px;font-weight:800}
+.sub{font-size:12.5px;color:#65717d;margin:0 0 18px;line-height:1.5}
+h2{font-size:14px;margin:18px 0 10px;padding-bottom:7px;border-bottom:1px solid #e7edf1;font-weight:700}
+label{display:block;font-size:12px;font-weight:700;margin:10px 0 5px;color:#334155}
+input,textarea{width:100%;padding:9px 10px;border:1px solid #ccd6dd;border-radius:8px;font:inherit;font-size:13px;background:#fff}
+input[type=file]{font-size:11px;padding:7px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.rowedit{display:grid;grid-template-columns:1fr 110px;gap:8px;margin:7px 0}
+button{border:0;border-radius:9px;padding:11px 14px;font-weight:700;cursor:pointer;font-size:13px;font-family:inherit}
+.primary{background:var(--blue);color:white}
+.secondary{background:#e8f3f9;color:#076b9e}
+.dark{background:#263746;color:white}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.actions button:first-child{grid-column:span 2}
+.note{font-size:11px;color:#667784;line-height:1.55;margin-top:12px}
+.stage{min-width:0}
+.stagehead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;color:#52616d;font-size:12px}
+.poster-wrap{width:min(100%,900px);margin:0 auto;background:white;box-shadow:0 10px 35px #1b35401c;border-radius:4px}
+.poster{width:100%;aspect-ratio:1/1;position:relative;overflow:hidden;background:linear-gradient(135deg,#f5f8f7 0%,#eaf0ef 55%,#f8faf9 100%);color:#111}
+.medical-decor{position:absolute;right:2%;top:2%;width:34%;height:30%;opacity:.22;pointer-events:none}
+.head{position:absolute;left:5.8%;top:7.4%;width:65%;z-index:2}
+.headline{font-size:clamp(18px,3.15vw,39px);font-weight:800;line-height:1.25;letter-spacing:-.6px}
+.company{font-size:clamp(22px,4.2vw,51px);font-weight:800;color:var(--blue);line-height:1.18;white-space:nowrap}
+.company span{color:var(--red)}
+.photo-area{position:absolute;right:5.5%;top:10%;width:25%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;z-index:1}
+.photo-circle{width:100%;height:100%;border-radius:50%;border:7px solid white;outline:2px solid #cbdce4;background:linear-gradient(145deg,#d8eaf2,#f7fbfc);box-shadow:0 5px 18px #233e4a30;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;color:#4285a7;font-size:clamp(9px,1.2vw,14px);font-weight:700}
+.photo-circle img{width:100%;height:100%;object-fit:cover;display:none}
+.plan{position:absolute;left:5.8%;top:20.8%;width:56.5%;z-index:2}
+.plan-title{display:inline-block;background:var(--blue);color:white;padding:8px 24px;font-size:clamp(16px,2.7vw,30px);font-weight:800;min-width:48%}
+.coverage{background:#ffffffed}
+.cover-row{display:flex;align-items:center;justify-content:space-between;padding:11px 20px;border-bottom:3px solid #eef2f0;color:#1689c5;font-size:clamp(11px,1.9vw,21px);font-weight:700;min-height:6.5%}
+.cover-row span:last-child{white-space:nowrap;margin-left:10px}
+.premium{position:absolute;left:5.8%;right:5.8%;bottom:16.5%;z-index:2}
+.premium-title{display:inline-block;background:var(--blue);color:white;padding:8px 12px;font-size:clamp(14px,2.3vw,25px);font-weight:800}
+.people{display:flex;align-items:end;gap:8%;padding:8px 3% 0}
+.person{width:15%;height:auto;display:flex;flex-direction:column;align-items:center;justify-content:end}
+.person svg{width:70%;height:auto;max-height:145px}
+.price{font-size:clamp(17px,3vw,34px);font-weight:800;white-space:nowrap;margin-bottom:5px}
+.person-block{display:flex;align-items:end;gap:2%;flex:1}
+.legal{position:absolute;left:2.8%;right:2.8%;bottom:11.5%;font-size:clamp(7px,.95vw,11px);line-height:1.25;color:#788187}
+.footer{position:absolute;left:0;right:0;bottom:0;height:11%;background:var(--blue);color:white;display:flex;align-items:center;padding:0 6%;gap:3%;z-index:3}
+.slogan{font-size:clamp(16px,2.8vw,31px);font-weight:800;white-space:nowrap}
+.contact{font-size:clamp(10px,1.8vw,20px);font-weight:700;white-space:nowrap}
+.contact small{display:block;font-size:.65em;font-weight:500}
+.qr{position:absolute;right:4.2%;bottom:2%;width:14%;aspect-ratio:1;background:white;padding:4px;z-index:4;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 6px #0002}
+.qr img{width:100%;height:100%;object-fit:contain;display:none}
+.qr .placeholder{font-size:clamp(7px,.9vw,10px);color:#333;text-align:center}
+#status{font-size:12px;color:#076b9e;margin-top:8px;min-height:18px}
+@media(max-width:900px){.app{grid-template-columns:1fr;padding:12px}.panel{position:relative;top:auto;max-height:none}.poster-wrap{width:100%}}
+@media print{body{background:white}.app{display:block;padding:0}.panel,.stagehead{display:none!important}.poster-wrap{width:190mm;box-shadow:none;margin:0 auto}.poster{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="panel">
+<h1>ตัวแก้ไขโปสเตอร์ประกันสุขภาพ</h1>
+<p class="sub">ปรับข้อความ ตัวเลข รูปโปรไฟล์ และข้อมูลติดต่อได้ทันที ภาพตัวอย่างด้านขวาจะเปลี่ยนตามข้อมูลที่แก้ไข</p>
+<h2>หัวข้อและแผนประกัน</h2>
+<label>หัวข้อหลัก</label><input id="headline" value="ประกันสุขภาพเหมาจ่าย">
+<label>ชื่อบริษัท / ชื่อผลิตภัณฑ์</label><input id="company" value="ไทยประกันชีวิต">
+<label>ข้อความเน้นสีแดง</label><input id="highlight" value="XXXX">
+<label>ชื่อแผน / วงเงิน</label><input id="plan" value="แผน XXX บาท">
+<h2>รายละเอียดความคุ้มครอง</h2>
+<div id="coverageInputs"></div>
+<h2>เบี้ยประกันตัวอย่าง</h2>
+<label>ข้อความกำกับ</label><input id="age" value="ตัวอย่างเบี้ยประกันภัยรายปี (อายุ 30 ปี)">
+<div class="grid2">
+<div><label>ชาย</label><input id="male" value="XXX บาท"></div>
+<div><label>หญิง</label><input id="female" value="XXX บาท"></div>
+</div>
+<h2>รูปและช่องทางติดต่อ</h2>
+<label>รูปถ่ายส่วนตัว (แสดงเป็นวงกลม)</label><input id="photoUpload" type="file" accept="image/*">
+<label>เบอร์โทรศัพท์</label><input id="phone" value="089-XXX-XXXX">
+<label>LINE ID</label><input id="line" value="lucky123">
+<label>QR Code (อัปโหลดรูป QR ของคุณ)</label><input id="qrUpload" type="file" accept="image/*">
+<h2>ข้อความท้ายโปสเตอร์</h2>
+<label>สโลแกน</label><input id="slogan" value="โชคดี มีสุขล้น">
+<label>ชื่อ / ตำแหน่งใต้สโลแกน</label><input id="footerNote" value="พงศ.ภาค บมจ. ไทยประกันชีวิต">
+<label>ข้อความหมายเหตุ</label><textarea id="legalText" rows="2">เอกสารนี้เป็นเพียงการสรุปผลประโยชน์โดยสังเขป และอาจมีสิทธิในการพิจารณารับประกันภัยตามหลักเกณฑ์ของบริษัทฯ ทั้งนี้เงื่อนไขและความคุ้มครองอย่างสมบูรณ์จะถูกระบุในกรมธรรม์เท่านั้น</textarea>
+<div class="actions">
+<button class="primary" id="pngBtn">ดาวน์โหลด PNG</button>
+<button class="secondary" id="pdfBtn">พิมพ์ / บันทึก PDF</button>
+<button class="dark" id="resetBtn">คืนค่าเริ่มต้น</button>
+</div>
+<div id="status"></div>
+<p class="note">คำแนะนำ: ใช้รูปถ่ายหน้าตรงที่เห็นใบหน้าชัด และอัปโหลด QR Code ที่ตรวจสอบแล้วว่าใช้งานได้จริง การบันทึก PDF จะเปิดหน้าต่างพิมพ์ของเบราว์เซอร์ ให้เลือก “Save as PDF”</p>
+</aside>
+<main class="stage">
+<div class="stagehead"><span>ตัวอย่างโปสเตอร์ • สัดส่วน 1:1 ตามภาพต้นฉบับ</span><span>Preview</span></div>
+<div class="poster-wrap">
+<div class="poster" id="poster">
+<svg class="medical-decor" viewBox="0 0 300 260" aria-hidden="true"><g fill="#fff" stroke="#8ba8b4" stroke-width="5"><rect x="110" y="10" width="55" height="145" rx="26" transform="rotate(32 137 82)"/><rect x="20" y="120" width="210" height="80" rx="35" transform="rotate(-12 125 160)"/></g><path d="M40 160h170" stroke="#a6bdc5" stroke-width="3"/></svg>
+<div class="head"><div class="headline" id="vHeadline">ประกันสุขภาพเหมาจ่าย</div><div class="company"><span id="vCompany">ไทยประกันชีวิต</span> <span id="vHighlight">XXXX</span></div></div>
+<div class="photo-area"><div class="photo-circle"><span id="photoHint">ใส่รูปถ่าย<br>ของคุณที่นี่</span><img id="photoPreview" alt="รูปถ่ายส่วนตัว"></div></div>
+<div class="plan"><div class="plan-title" id="vPlan">แผน XXX บาท</div><div class="coverage" id="coverageRows"></div></div>
+<div class="premium">
+<div class="premium-title" id="vAge">ตัวอย่างเบี้ยประกันภัยรายปี (อายุ 30 ปี)</div>
+<div class="people">
+<div class="person-block">
+<div class="person"><svg viewBox="0 0 90 190" aria-hidden="true"><circle cx="45" cy="18" r="15" fill="#0787c8"/><path d="M20 52Q20 36 36 36H54Q70 36 70 52V105Q70 115 61 115H58V180Q58 190 48 190H43V119H38V180Q38 190 28 190H23V115H20Q11 115 11 105V58Q11 52 20 52Z" fill="#0787c8"/></svg></div>
+<div class="price" id="vMale">XXX บาท</div>
+</div>
+<div class="person-block">
+<div class="person"><svg viewBox="0 0 90 190" aria-hidden="true"><circle cx="45" cy="18" r="15" fill="#58b8e8"/><path d="M32 40Q45 34 58 40L79 103Q82 113 72 116L60 83L65 180Q65 190 55 190H49V120H41V180Q41 190 31 190H25L30 83L18 116Q8 113 11 103Z" fill="#58b8e8"/></svg></div>
+<div class="price" id="vFemale">XXX บาท</div>
+</div>
+</div></div>
+<div class="legal" id="vLegal"></div>
+<div class="footer"><div><div class="slogan" id="vSlogan">โชคดี มีสุขล้น</div><div class="contact" id="vFooterNote"><small>พงศ.ภาค บมจ. ไทยประกันชีวิต</small></div></div><div class="contact">☎ <span id="vPhone">089-XXX-XXXX</span></div><div class="contact">LINE <span id="vLine">lucky123</span></div></div>
+<div class="qr"><span class="placeholder" id="qrHint">วาง QR Code<br>ของคุณ</span><img id="qrPreview" alt="QR Code"></div>
+</div></div>
+</main>
+</div>
+<script>
+const defaults={
+headline:"ประกันสุขภาพเหมาจ่าย",company:"ไทยประกันชีวิต",highlight:"XXXX",plan:"แผน XXX บาท",
+rows:[["ค่ารักษาเหมาจ่าย","XXX บาท/ปี"],["ค่าห้อง (รวมค่าอาหาร) ต่อวัน","XXX บาท"],["ค่าแพทย์ตรวจรักษา","XXX"],["ค่าผ่าตัด/ผ่าตัด Day Case","XXX"],["ค่าเคมีบำบัด/ฉายรังสี/ล้างไต","XXX"]],
+age:"ตัวอย่างเบี้ยประกันภัยรายปี (อายุ 30 ปี)",male:"XXX บาท",female:"XXX บาท",phone:"089-XXX-XXXX",line:"lucky123",slogan:"โชคดี มีสุขล้น",footerNote:"พงศ.ภาค บมจ. ไทยประกันชีวิต",legalText:"เอกสารนี้เป็นเพียงการสรุปผลประโยชน์โดยสังเขป และอาจมีสิทธิในการพิจารณารับประกันภัยตามหลักเกณฑ์ของบริษัทฯ ทั้งนี้เงื่อนไขและความคุ้มครองอย่างสมบูรณ์จะถูกระบุในกรมธรรม์เท่านั้น"
+};
+const $=id=>document.getElementById(id);
+const status=$("status");
+function setStatus(msg){status.textContent=msg;setTimeout(()=>status.textContent="",2500)}
+function buildRows(rows){
+ const host=$("coverageInputs");host.innerHTML="";
+ rows.forEach((r,i)=>{const d=document.createElement("div");d.className="rowedit";d.innerHTML=`<input aria-label="ชื่อความคุ้มครอง ${i+1}" value="${r[0].replace(/"/g,'"')}" data-row="${i}" data-col="0"><input aria-label="วงเงิน ${i+1}" value="${r[1]}" data-row="${i}" data-col="1">`;host.appendChild(d)});
+ host.querySelectorAll("input").forEach(el=>el.addEventListener("input",()=>{render();save()}));
+}
+function val(id){return $(id).value}
+function render(){
+ $("vHeadline").textContent=val("headline");$("vCompany").textContent=val("company");$("vHighlight").textContent=val("highlight");$("vPlan").textContent=val("plan");
+ $("vAge").textContent=val("age");$("vMale").textContent=val("male");$("vFemale").textContent=val("female");$("vPhone").textContent=val("phone");$("vLine").textContent=val("line");$("vSlogan").textContent=val("slogan");$("vFooterNote").innerHTML="<small></small>";$("vFooterNote").querySelector("small").textContent=val("footerNote");$("vLegal").textContent=val("legalText");
+ const rows=[...$("coverageInputs").querySelectorAll(".rowedit")].map(x=>[x.children[0].value,x.children[1].value]);
+ $("coverageRows").innerHTML=rows.map(()=>`<div class="cover-row"><span></span><span></span></div>`).join("");
+ [...$("coverageRows").children].forEach((el,i)=>{el.children[0].textContent=rows[i][0];el.children[1].textContent=rows[i][1]});
+}
+function save(){
+ const data={};
+ ["headline","company","highlight","plan","age","male","female","phone","line","slogan","footerNote","legalText"].forEach(id=>data[id]=val(id));
+ data.rows=[...$("coverageInputs").querySelectorAll(".rowedit")].map(x=>[x.children[0].value,x.children[1].value]);
+ localStorage.setItem("posterData",JSON.stringify(data));
+}
+function load(){
+ try{
+  const raw=localStorage.getItem("posterData");
+  if(!raw)return false;
+  const data=JSON.parse(raw);
+  Object.entries(data).forEach(([k,v])=>{if(k!=="rows" && $(k)) $(k).value=v});
+  if(data.rows) buildRows(data.rows);
+  render();
+  return true;
+ }catch(e){return false}
+}
+["headline","company","highlight","plan","age","male","female","phone","line","slogan","footerNote","legalText"].forEach(id=>$(id).addEventListener("input",()=>{render();save()}));
+function upload(fileInput,imgId,hintId){$(fileInput).addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>{$(imgId).src=reader.result;$(imgId).style.display="block";$(hintId).style.display="none";setStatus("อัปโหลดรูปสำเร็จ")};reader.readAsDataURL(f)})}
+upload("photoUpload","photoPreview","photoHint");upload("qrUpload","qrPreview","qrHint");
+$("pngBtn").addEventListener("click",async()=>{
+ if(!window.html2canvas){setStatus("กำลังโหลดเครื่องมือส่งออก กรุณาลองอีกครั้ง");return}
+ setStatus("กำลังสร้างภาพ...");
+ try{
+  const c=await html2canvas($("poster"),{scale:2,backgroundColor:"#ffffff",useCORS:true,allowTaint:true});
+  const a=document.createElement("a");a.download="health-insurance-poster.png";a.href=c.toDataURL("image/png");a.click();
+  setStatus("ดาวน์โหลด PNG สำเร็จ");
+ }catch(e){setStatus("ส่งออก PNG ไม่สำเร็จ กรุณาลองอีกครั้ง หรือใช้พิมพ์/PDF")}
+});
+$("pdfBtn").addEventListener("click",()=>{setStatus("เปิดหน้าต่างพิมพ์...");window.print()});
+$("resetBtn").addEventListener("click",()=>{
+ Object.entries(defaults).forEach(([k,v])=>{if(k!=="rows")$(k).value=v});
+ $("photoUpload").value="";$("qrUpload").value="";
+ $("photoPreview").removeAttribute("src");$("photoPreview").style.display="none";$("photoHint").style.display="block";
+ $("qrPreview").removeAttribute("src");$("qrPreview").style.display="none";$("qrHint").style.display="block";
+ localStorage.removeItem("posterData");
+ buildRows(defaults.rows);render();setStatus("คืนค่าเริ่มต้นแล้ว");
+});
+if(!load()){buildRows(defaults.rows);render();}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</body>
+</html>
